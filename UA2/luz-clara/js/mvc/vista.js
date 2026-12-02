@@ -25,8 +25,19 @@ class VistaReservas {
   error(texto) {
     const aviso = document.getElementById("aviso-reservas");
     aviso.textContent = texto;
+    //pintar de rojo el mensaje de error 
+    aviso.classList.add("aviso-error")//S13
     console.error(texto);
   }
+
+//nuevo (S13) lo llama el controlador en reservasr() pasa si el modelo acepto la reserva
+//metodo nuevo la llama el controlador para borrar el aviso si la reserva es valida 
+limpiarAviso(){
+  const aviso= document.getElementById("aviso-reservas");
+  aviso.textContent="";
+  //quita el rojo y deja aspecto normal
+  aviso.classList.remove("aviso-error");
+}
 }
  /*   
 
