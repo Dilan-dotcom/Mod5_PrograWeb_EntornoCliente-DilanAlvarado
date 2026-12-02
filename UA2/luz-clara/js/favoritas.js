@@ -1,6 +1,6 @@
 //marcar las obras favoritas con clases
 //mosaico tiene 10 horas
-const figura=document.querySelectorAll("#mosaico.pieza");
+const figuras =document.querySelectorAll("#mosaico.pieza");
 
 //explorar las categorias 
 const zonaCategorias = document.getElementById("categorias");
@@ -24,7 +24,7 @@ zonaCategorias.append(contadorFav);
 function contarFavoritas(){
   const n = document.querySelectorAll("#mosaico .pieza.favorita").length;
   contadorFav.textContent=`Favoritas: ${n} de ${figuras.length}`
-  .console.log(`favoritas: ${n}`);
+  console.log(`favoritas: ${n}`);
   
 }
 //por click agregamos y quitamos favoritas
@@ -42,4 +42,6 @@ botonFav.addEventListener("click",()=>{
   botonFav.classList.toggle("activo",activo);
   //texto de boton
   botonFav.textContent=activo?"ver todaas":"ver solo favoritas";
+    console.log(`Solo favoritas: ${activo}`);
 });
+contarFavoritas();
