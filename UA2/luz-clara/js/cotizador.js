@@ -38,3 +38,25 @@ tipoSesion.addEventListener("change", calcularEstimado);
 radiosLugar.forEach((r) => r.addEventListener("change", calcularEstimado));
 calcularEstimado();
 
+//parte B: enviar solo con la casilla acepto marcada
+const casillaAcepto = document.getElementById("acepto");
+//encender el boton 
+const botonEnviar = document.querySelector("#solicitud button[type=submit]");
+
+function actualizarEnvio() {
+  //apaga o enciende dependiendo del disabled 
+  botonEnviar.disabled = !casillaAcepto.checked;
+  //con este .log salimos de la funcion 
+  console.log(`enviar habilitado: ${!botonEnviar.disabled}`);
+
+}
+//revisa cad cambio y lo actualiza
+casillaAcepto.addEventListener("change", actualizarEnvio);
+actualizarEnvio();
+
+//reset para limpiar el formulario 
+formulario.addEventListener("reset", () => {
+  botonEnviar.disabled = true;
+
+  estimado.textContent = "elija el tipo y el lugar para ver el estimado";
+});
