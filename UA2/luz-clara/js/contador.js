@@ -2,7 +2,7 @@
 const mensaje = document.getElementById("mensaje");
 //toma el texto como un elemento y lo pasa al hermno sigueinte 
 const ayudaMensaje = mensaje.nextElementSibling;
-
+//mensajes
 mensaje.addEventListener("input", () => {
   const quedan = 400 - mensaje.value.length; //carateres escritos
   ayudaMensaje.textContent = `Quedan ${quedan} caracteres.`;
