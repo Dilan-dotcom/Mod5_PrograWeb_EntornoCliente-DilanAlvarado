@@ -31,3 +31,18 @@ console.log(resultado.textContent);
  });
  
 // ---------- PARTE B (la escribe usted): CON worker
+
+    document.getElementById("con-worker").addEventListener("click", () => {
+const inicio = Date.now();
+resultado.textContent = "Calculando en el worker…";
+const trabajador = new Worker("js/calculo.js"); // 1. crea
+
+trabajador.onmessage = (evento) => { // 3. recibir
+ const ms = Date.now() - inicio;
+ resultado.textContent = `CON worker: ${evento.data} primos (${ms} ms)`;
+ console.log(resultado.textContent);
+ trabajador.terminate(); // 4. cerrar
+ };
+ trabajador.postMessage(Number(limite.value)); // 2. enviar
+ console.log("La página sigue libre mientras el worker calcula");
+ });
