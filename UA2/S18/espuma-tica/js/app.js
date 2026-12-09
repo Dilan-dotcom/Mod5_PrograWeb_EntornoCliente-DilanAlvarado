@@ -20,8 +20,8 @@ const textoUbicacion = document.getElementById("texto-ubicacion");
 // ---------- Datos
 const CLAVE_REGISTROS = "espuma-tica.registros";
 const CLAVE_UBICACION = "espuma-tica.ubicacion";
-let catalogo = [];      // se llena con el JSON
-let registros = [];     // objetos Registro
+let catalogo = []; // se llena con el JSON
+let registros = []; // objetos Registro
 
 // Formato de colones: 18500 → "₡18 500"
 const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
@@ -30,6 +30,19 @@ const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 function nombreCategoria(categoria) {
   // Pista: switch (categoria) {
   //   case "lavado": return "Lavado"; … default: … }
+  switch (categoria) {
+    case "lavado":
+      return "Lavado";
+
+    case "encerado":
+      return "Encerado";
+
+    case "interior":
+      return "Interiores";
+
+    default:
+      return "Otra";
+  }
 }
 
 // ---------- 1. Catálogo
@@ -40,7 +53,7 @@ function mostrarCatalogo() {
   //    crear un <li> con: nombre · categoría · precio
   //    si NO está disponible: classList.add("agotado") y agregar " (agotado)"
   //    si es el destacado: classList.add("destacado") y prepend;
-//    si no, append
+  //    si no, append
   // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
   // e) resumen: "N disponibles · promedio ₡X"
 }
@@ -87,6 +100,29 @@ function mostrarUbicacion(u) {
   // "Ubicación guardada: lat, lng · fecha"
 }
 
+function mostrarCatalogo() {
+  const elegidos = catalogo.filter((x) => filtro.value === "todos" || x.categoria === filtro.value);
+
+  const destacado = catalogo.find((x) => x.destacado);
+  listaCatalogo.innerHTML = "";
+  for (const x of elegidos) {
+    const li = document.createElement("li");
+    li.textContent = `${x.nombre} . ${nombreCategoria(x.categoria)} ´+´. ${colones(x.precio)}`;
+    if (!x.disponible) {
+      li.classList.add("agotado");
+      li.textContent += " (agotado)";
+    }
+    if (x === destacado) {
+      li.classList.add("destacado");//es destacado va primero
+      listaCatalogo.prepend(li);
+    } else {
+      listaCatalogo.append(li);
+    }
+  }
+
+}
+
+
 // Pista: click en #ubicar: revisar "geolocation" in navigator,
 // getCurrentPosition(éxito, error). En el éxito: objeto { lat, lng, fecha },
 // setItem con JSON.stringify y mostrarUbicacion. En el error: el mensaje.
@@ -96,4 +132,4 @@ function mostrarUbicacion(u) {
 // b) cargarRegistros() y mostrarRegistros()
 // c) fetch("data/servicios.json") → respuesta.json() →
 //    catalogo = datos.servicios;
-//    mostrarCatalogo(); llenarSelect(); revisarFormulario();
+//    mostrarCatalogo(); llenarSelect(); revisarFormulario()
