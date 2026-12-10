@@ -46,6 +46,6 @@ class Registro {
     const totalFormateado = this.total().toLocaleString("es-CR");
     const fechaFormateada = new Date(this.fecha).toLocaleDateString("es-CR");
 
-    return `${this.cliente} · ${this.cantidad} × ${this.item.nombre} · ₡${totalFormateado} · ${fechaFormateada}`;
+    return `${this.cliente} .  ${this.cantidad} . ${this.item.nombre} . ₡${totalFormateado} . ${fechaFormateada}`;
   }
 }
