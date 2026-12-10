@@ -1,52 +1,51 @@
-// registro.js - Clase Registro (ESQUELETO DE APOYO)
+//! R2 · CLASE REGISTRO
+//! Este archivo modela una cita individual y concentra las reglas de negocio.
+//! Se carga antes de app.js para que la clase Registro exista cuando app.js la utilice.
 
-// Reglas del negocio (constantes): ya están listas
-const PRECIO_EXTRA = 1000; // Aromatizante
-const CANTIDAD_DESCUENTO = 3; // desde esta cantidad hay descuento
-const PORCENTAJE_DESCUENTO = 10; // % de descuento
+//! R2 · Constantes: valores centrales del negocio; así evitamos repetir números
+//! mágicos en varios métodos y podemos cambiar una regla en un solo lugar.
+const PRECIO_EXTRA = 1000;          //! R2: costo del aromatizante en colones.
+const CANTIDAD_DESCUENTO = 3;      //! R2: cantidad mínima que activa el descuento.
+const PORCENTAJE_DESCUENTO = 10;   //! R2: porcentaje aplicado al subtotal.
 
+//! R2 · class Registro: plantilla para construir objetos que representan citas.
 class Registro {
+  //! R2 · constructor: recibe los datos necesarios para crear una cita.
   constructor(cliente, item, cantidad, extra, fecha) {
-    // Guarde los cinco datos en this. Pistas:
-    this.cliente = cliente;
+    this.cliente = cliente.trim();
     this.item = item;
-    // cantidad llega como texto → Number(cantidad)
-    this.cantidad = Number(cantidad); //el input entrega texto
-    this.extra = extra; //true o false (casilla)
-    // fecha: si no viene, new Date().toISOString()
-    this.fecha = fecha || new Date().toISOString(); //para recuperar fechas guardadas
+    this.cantidad = Number(cantidad);
+    this.extra = Boolean(extra);
+    this.fecha = fecha || new Date().toISOString();
   }
 
+  //! R2 · subtotal(): multiplica el precio unitario por la cantidad solicitada.
   subtotal() {
-    // precio del item × cantidad
     return this.item.precio * this.cantidad;
   }
 
+  //! R2 · descuento(): aplica el 10 % solo cuando la cantidad es 3 o más.
   descuento() {
-    // if: cantidad >= CANTIDAD_DESCUENTO →
-    //     subtotal × PORCENTAJE / 100 (redondeado)
-    // si no, 0
     if (this.cantidad >= CANTIDAD_DESCUENTO) {
-      return Math.round((this.subtotal() * PORCENTAJE_DESCUENTO) / 100);
+      //! R2: Math.round redondea el resultado al colón más cercano.
+      return Math.round(this.subtotal() * PORCENTAJE_DESCUENTO / 100);
     }
+
+    //! R2: cuando no se alcanza la cantidad mínima, no hay descuento.
     return 0;
   }
 
+  //! R2 · total(): resta el descuento y suma el aromatizante cuando fue marcado.
   total() {
-    // subtotal - descuento + (PRECIO_EXTRA si extra es true; si no, 0)
-    const extra = this.extra ? PRECIO_EXTRA : 0;
-    return this.subtotal() - this.descuento() + extra;
+    const costoExtra = this.extra ? PRECIO_EXTRA : 0;
+    return this.subtotal() - this.descuento() + costoExtra;
   }
 
+  //! R2 · resumen(): crea el texto solicitado para mostrar la cita en el historial.
   resumen() {
-    // "cliente · cantidad × nombre · ₡total · fecha"
-    // Fecha: new Date(this.fecha).toLocaleDateString("es-CR")
-    const dia = new Date(this.fecha).toLocaleDateString("es-CR");
+    const totalFormateado = this.total().toLocaleString("es-CR");
+    const fechaFormateada = new Date(this.fecha).toLocaleDateString("es-CR");
 
-    //plantilla para mostrar la lista
-    return (
-      `${this.cliente} . ${this.cantidad} X ${this.item.nombre}` +
-      ` . ¢${this.total().toLocaleString("es-CR")} . ${dia}`
-    );
+    return `${this.cliente} · ${this.cantidad} × ${this.item.nombre} · ₡${totalFormateado} · ${fechaFormateada}`;
   }
 }
