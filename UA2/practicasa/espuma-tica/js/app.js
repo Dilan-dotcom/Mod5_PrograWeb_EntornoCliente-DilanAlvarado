@@ -3,7 +3,7 @@
 // usted escribe el código.
 // Pruebe con Live Server y la consola (F12) después de cada sección.
 
-// ---------- Elementos de la página (YA ESTÁN LISTOS)
+// ---------- Elementos de la página (YA ESTÁN LISTOS
 const filtro = document.getElementById("filtro");
 const listaCatalogo = document.getElementById("lista-catalogo");
 const resumenCatalogo = document.getElementById("resumen-catalogo");

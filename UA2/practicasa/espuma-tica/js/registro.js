@@ -8,7 +8,7 @@ const PORCENTAJE_DESCUENTO = 10;   // % de descuento
 class Registro {
   constructor(cliente, item, cantidad, extra, fecha) {
     // Guarde los cinco datos en this. Pistas:
-    // cantidad llega como texto → Number(cantidad)
+    // cantidad llega como texto → Number(cantida
     
     this.cliente = cliente;
     this.item = item;

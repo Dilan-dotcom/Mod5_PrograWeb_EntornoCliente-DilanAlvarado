@@ -1,0 +1,21 @@
+{
+  "negocio": "Veterinaria Huellitas",
+  "servicios": [
+    { "codigo": "VE-01", "nombre": "Consulta general", "categoria": "consulta",
+      "precio": 15000, "disponible": true, "destacado": true },
+    { "codigo": "VE-02", "nombre": "Consulta de emergencia", "categoria": "consulta",
+      "precio": 30000, "disponible": true, "destacado": false },
+    { "codigo": "VE-03", "nombre": "Baño y corte pequeño", "categoria": "estetica",
+      "precio": 12000, "disponible": true, "destacado": false },
+    { "codigo": "VE-04", "nombre": "Baño y corte grande", "categoria": "estetica",
+      "precio": 18000, "disponible": true, "destacado": false },
+    { "codigo": "VE-05", "nombre": "Corte de uñas", "categoria": "estetica",
+      "precio": 4000, "disponible": false, "destacado": false },
+    { "codigo": "VE-06", "nombre": "Vacuna antirrábica", "categoria": "vacuna",
+      "precio": 9000, "disponible": true, "destacado": false },
+    { "codigo": "VE-07", "nombre": "Vacuna múltiple", "categoria": "vacuna",
+      "precio": 14000, "disponible": true, "destacado": false },
+    { "codigo": "VE-08", "nombre": "Desparasitación", "categoria": "vacuna",
+      "precio": 6000, "disponible": false, "destacado": false }
+  ]
+}
